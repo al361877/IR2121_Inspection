@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             "my_listener = inspection_py_pkg.my_listener:main",
             "my_publisher = inspection_py_pkg.my_publisher:main",
+            "publish_goal_pose = inspection_py_pkg.publish_goal_pose:main"
         ],
     },
 )
