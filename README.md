@@ -1,3 +1,58 @@
-Make a ROS2 package with a ROS2 node in Python or C++ for sending a list of goals to the robot.
-* The robot will navigate to each goal. 
-* Upon arriving, the node will take a photo and proceed to the next goal.
+<h1 align="center">
+    TurtleInspector 🐢🕵️
+  <br>
+  <br>
+  <img src="./assets/waffle_inspector.jpeg" alt="logo del proyecto" width="300">
+  <br>
+  <br>
+</h1>
+<p align="center" style="font-size: 1.2rem;">
+
+> ##  Este repositorio forma parte de una practica del laboratorio de la asignatura **IR2121: Robótica Móvil** del grado de Inteligencia Robotica de la universitat Jaume I. 
+
+
+##  El problema
+
+Últimamente los profesores se dejan las luces de las aulas encedidas y las puertas abiertas. Además los alumnos llenan las basuras y el equipo de limpieza no da abasto.
+
+## La solución
+Enviar un robot de reconocimiento (en este caso un **TurtleBot3**) a las puertas de las aulas y a las zonas de basura para:
+
+- 📸 Tomar una fotografía del estado de la zona.
+- 🚪 Comprobar si se han dejado la puerta abierta.
+- 💡 Detectar si se han dejado las luces encendidas.
+
+---
+
+## Procedimiento (Simulación)
+
+Para validar la tarea de inspección, primero realizaremos las pruebas en un entorno simulado. Abre **tres terminales distintas** y ejecuta los siguientes pasos en orden:
+
+### 1. Lanzar el entorno de simulación
+En la **Terminal 1**, inicia Gazebo con el mundo y el robot:
+
+
+```
+./launch_sim.bash
+```
+
+### 2. Lanzar la navegación (Nav2)
+
+En la **Terminal 2**, levanta los nodos de localización y navegación autónoma:
+
+```
+./navigation_launch.bash 
+```
+
+### 3. Compilar y ejecutar el nodo inspector
+
+En la **Terminal 3**, compila el espacio de trabajo, carga el entorno y lanza el nodo encargado de enviar las metas de inspección:
+
+```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1
+export TURTLEBOT3_MODEL=waffle_pi
+colcon build
+source install/setup.bash
+ros2 run inspection_py_pkg publish_goal_pose 
+```
