@@ -2,4 +2,4 @@ source /opt/ros/humble/setup.bash
 export ROS_LOCALHOST_ONLY=1
 export TURTLEBOT3_MODEL=waffle_pi
 ros2 launch turtlebot3_navigation2 navigation2.launch.py \
-  use_sim_time:=True map:=./map_13.yaml
+  use_sim_time:=True map:=./TD_n1.yaml
