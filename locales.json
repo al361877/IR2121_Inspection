@@ -1,0 +1,38 @@
+{
+  "es": {
+    "node_started": "Nodo iniciado.",
+    "no_listeners": "Nadie está escuchando en /goal_pose todavía. Reintentando...",
+    "listened": "Me han escuchado.",
+    "publishing_goal": "Publicando objetivo -> X: {x}, Y: {y}",
+    "all_goals_reached": "Todos los objetivos alcanzados.",
+    "goal_reached": "Objetivo alcanzado. Tomo foto y voy al siguiente objetivo.",
+    "timeout_exceeded": "Tiempo de espera excedido. Reintentando publicar el objetivo.",
+    "localization_started": "Localización iniciada.",
+    "localization_finished": "Localización finalizada.",
+    "initial_pose_sent": "Pose inicial enviada a /initialpose -> X: {x}, Y: {y}"
+  },
+  "en": {
+    "node_started": "Node started.",
+    "no_listeners": "Nobody is listening on /goal_pose yet. Retrying...",
+    "listened": "I have been heard.",
+    "publishing_goal": "Publishing goal -> X: {x}, Y: {y}",
+    "all_goals_reached": "All goals reached.",
+    "goal_reached": "Goal reached. Taking photo and moving to next goal.",
+    "timeout_exceeded": "Timeout exceeded. Retrying goal publication.",
+    "localization_started": "Localization started.",
+    "localization_finished": "Localization finished.",
+    "initial_pose_sent": "Initial pose sent to /initialpose -> X: {x}, Y: {y}"
+  },
+  "cat": {
+    "node_started": "Node iniciat.",
+    "no_listeners": "Ningú està escoltant a /goal_pose encara. Reintentant...",
+    "listened": "M'han escoltat.",
+    "publishing_goal": "Publicant objectiu -> X: {x}, Y: {y}",
+    "all_goals_reached": "Tots els objectius assolits.",
+    "goal_reached": "Objectiu assolit. Faig foto i vaig al següent objectiu.",
+    "timeout_exceeded": "Temps d'espera excedit. Reintentant publicar l'objectiu.",
+    "localization_started": "Localització iniciada.",
+    "localization_finished": "Localització finalitzada.",
+    "initial_pose_sent": "Pose inicial enviada a /initialpose -> X: {x}, Y: {y}"
+  }
+}
