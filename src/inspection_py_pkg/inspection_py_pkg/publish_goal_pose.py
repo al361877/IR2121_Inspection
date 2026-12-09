@@ -6,11 +6,11 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from rclpy.time import Time
-
+import time
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
-
+from ament_index_python.packages import get_package_share_directory
 class PublisherGoalPoseNode(Node):
     def __init__(self, lang="es"):
         super().__init__("publish_goal_pose")
@@ -22,19 +22,27 @@ class PublisherGoalPoseNode(Node):
             PoseWithCovarianceStamped, "amcl_pose", self.amcl_pose_listener, 10
         )
         self.publish_initial_pose(x=-17.0, y=-3, z=0.0, w=1.0)
-
-        self.goal_pose = None
+        time.sleep(5)
+        self.array_of_goals = []
+        pkg_share = get_package_share_directory('inspection_py_pkg')
+        ruta_archivo = os.path.join(pkg_share, 'config', 'config_ubis.txt')
+        with open(ruta_archivo, "r", encoding="utf-8") as archivo:
+            for linea in archivo:
+                if not linea.strip(): 
+                    continue
+                ubi_array = [val.strip() for val in linea.strip().split(",")]
+                self.array_of_goals.append((
+                    float(ubi_array[0]),
+                    float(ubi_array[1]),
+                    float(ubi_array[2]),
+                    float(ubi_array[3])
+                ))
+        self.goal_pose = None       
         self.goal_reached = False
         self.get_logger().info(self.t("node_started"))
 
         # postion x,y oritnetation z,w
-        self.array_of_goals = [
-            (-21.281, -13.499, 0.681, 0.731),
-            (-21.139, -17.876, -0.695, 0.718),
-            (-12.836, -17.805, -0.714, 0.700),
-            (-18.632, -3.130, 0.999, 0.019)
-        ]
-
+        
         self.finished_goals = False
         self.startup_timer = self.create_timer(1.0, self.try_start_publishing)
         self.bridge = CvBridge()
@@ -46,7 +54,7 @@ class PublisherGoalPoseNode(Node):
         )
         self.n_door = 1
         self.latest_image = None
-        self.publish_initial_pose(x=-17.0, y=-3, z=0.0, w=1.0)
+        
 
     def publish_initial_pose(self, x,y,z,w):
             msg = PoseWithCovarianceStamped()

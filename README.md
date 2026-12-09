@@ -33,7 +33,10 @@ En la **Terminal 1**, inicia Gazebo con el mundo y el robot:
 
 
 ```
-chmod +x *.sh
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1
+export TURTLEBOT3_MODEL=waffle_pi
+chmod +x *.bash
 ./launch_sim.bash
 ```
 
@@ -42,6 +45,9 @@ chmod +x *.sh
 En la **Terminal 2**, levanta los nodos de localización y navegación autónoma:
 
 ```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1
+export TURTLEBOT3_MODEL=waffle_pi
 ./navigation_launch.bash 
 ```
 
