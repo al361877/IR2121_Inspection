@@ -66,3 +66,37 @@ ros2 run inspection_py_pkg publish_goal_pose es
 ```
 
 > El argumento del nodo **[es]** corresponde al idioma en los que está traducido el nodo: ("es" = español, "en" = ingles, "cat" = catalan)
+
+
+## Procedimiento (Robot real)
+
+Tras conectarnos al robot y lanzar los debidos bring ups, tenemos que lanzar en nuestro ordenardor.
+
+
+### 1. Lanzar la navegación (Nav2)
+
+En la **Terminal 2**, levanta los nodos de localización y navegación autónoma:
+
+```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=0
+export TURTLEBOT3_MODEL=burger
+export ROS_DOMAIN_ID=25
+ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=./TD_n1.yaml
+```
+
+
+### 2. Compilar y ejecutar el nodo inspector
+
+En la **Terminal 3**, compila el espacio de trabajo, carga el entorno y lanza el nodo encargado de enviar las metas de inspección:
+
+```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=0
+export TURTLEBOT3_MODEL=burger
+colcon build
+source install/setup.bash
+ros2 run inspection_py_pkg publish_goal_pose es
+```
+
+> El argumento del nodo **[es]** corresponde al idioma en los que está traducido el nodo: ("es" = español, "en" = ingles, "cat" = catalan)
