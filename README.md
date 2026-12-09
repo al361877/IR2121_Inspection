@@ -94,6 +94,7 @@ En la **Terminal 3**, compila el espacio de trabajo, carga el entorno y lanza el
 source /opt/ros/humble/setup.bash
 export ROS_LOCALHOST_ONLY=0
 export TURTLEBOT3_MODEL=burger
+export ROS_DOMAIN_ID=25
 colcon build
 source install/setup.bash
 ros2 run inspection_py_pkg publish_goal_pose es
