@@ -33,6 +33,10 @@ En la **Terminal 1**, inicia Gazebo con el mundo y el robot:
 
 
 ```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1
+export TURTLEBOT3_MODEL=waffle_pi
+chmod +x *.bash
 ./launch_sim.bash
 ```
 
@@ -41,8 +45,12 @@ En la **Terminal 1**, inicia Gazebo con el mundo y el robot:
 En la **Terminal 2**, levanta los nodos de localización y navegación autónoma:
 
 ```
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1
+export TURTLEBOT3_MODEL=waffle_pi
 ./navigation_launch.bash 
 ```
+
 
 ### 3. Compilar y ejecutar el nodo inspector
 
@@ -54,5 +62,7 @@ export ROS_LOCALHOST_ONLY=1
 export TURTLEBOT3_MODEL=waffle_pi
 colcon build
 source install/setup.bash
-ros2 run inspection_py_pkg publish_goal_pose 
+ros2 run inspection_py_pkg publish_goal_pose es
 ```
+
+> El argumento del nodo **[es]** corresponde al idioma en los que está traducido el nodo: ("es" = español, "en" = ingles, "cat" = catalan)
