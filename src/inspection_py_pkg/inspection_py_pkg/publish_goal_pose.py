@@ -11,6 +11,7 @@ from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 from ament_index_python.packages import get_package_share_directory
+import math
 class PublisherGoalPoseNode(Node):
     def __init__(self, lang="es"):
         super().__init__("publish_goal_pose")
@@ -21,8 +22,8 @@ class PublisherGoalPoseNode(Node):
         self.subscription_ = self.create_subscription(
             PoseWithCovarianceStamped, "amcl_pose", self.amcl_pose_listener, 10
         )
-        self.publish_initial_pose(x=-17.0, y=-3, z=0.0, w=1.0)
-        time.sleep(5)
+        # self.publish_initial_pose(x=-17.0, y=-3, z=0.0, w=1.0)
+        
         self.array_of_goals = []
         pkg_share = get_package_share_directory('inspection_py_pkg')
         ruta_archivo = os.path.join(pkg_share, 'config', 'config_ubis.txt')
@@ -55,6 +56,18 @@ class PublisherGoalPoseNode(Node):
         self.n_door = 1
         self.latest_image = None
         
+    import math
+
+
+    def quat_to_yaw(self, q) -> float:
+        # Válido para rotación en 2D (roll y pitch cercanos a 0)
+        siny_cosp = 2.0 * (q.w * q.z + q.x * q.y)
+        cosy_cosp = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
+        return math.atan2(siny_cosp, cosy_cosp)
+
+
+    def normalize_angle(self, angle: float) -> float:
+        return math.atan2(math.sin(angle), math.cos(angle))
 
     def publish_initial_pose(self, x,y,z,w):
             msg = PoseWithCovarianceStamped()
@@ -131,8 +144,13 @@ class PublisherGoalPoseNode(Node):
         current_pose = msg.pose.pose
         dx = self.goal_pose.pose.position.x - current_pose.position.x
         dy = self.goal_pose.pose.position.y - current_pose.position.y
+        dist_sq = (dx**2 + dy**2)
 
-        if (dx**2 + dy**2) <= 0.3:
+        goal_yaw = self.quat_to_yaw(self.goal_pose.pose.orientation)
+        current_yaw = self.quat_to_yaw(current_pose.orientation)
+        yaw_error = abs(self.normalize_angle(goal_yaw - current_yaw))
+
+        if dist_sq <= 0.5**2 and yaw_error <= 0.15:
             self.save_photo()
             if len(self.array_of_goals) == 0:
                 self.get_logger().info(self.t("all_goals_reached"))
